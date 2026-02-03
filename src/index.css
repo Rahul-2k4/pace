@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "./team-marquee.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Harry Potter Dark Academia Theme */
+    --parchment: 42 33% 93%;
+    --dark-wood: 24 32% 13%;
+    --burnt-gold: 45 68% 46%;
+    --deep-burgundy: 340 43% 20%;
+    --forest-green: 158 37% 17%;
+    --ink-black: 0 0% 5%;
+    --candle-warm: 43 100% 95%;
+    --brass: 54 46% 48%;
+    --shadow-purple: 263 46% 21%;
+    --silver: 0 0% 75%;
+
+    /* shadcn variables */
+    --background: 0 0% 5%;
+    --foreground: 42 33% 93%;
+    --card: 24 32% 13%;
+    --card-foreground: 42 33% 93%;
+    --popover: 24 32% 13%;
+    --popover-foreground: 42 33% 93%;
+    --primary: 45 68% 46%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 158 37% 17%;
+    --secondary-foreground: 42 33% 93%;
+    --muted: 24 32% 18%;
+    --muted-foreground: 42 20% 70%;
+    --accent: 45 68% 46%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 45 30% 30%;
+    --input: 45 30% 20%;
+    --ring: 45 68% 46%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Crimson Text', serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+  .font-heading {
+    font-family: 'Cinzel', serif;
+  }
+
+  .font-body {
+    font-family: 'Crimson Text', serif;
+  }
+
+  .font-accent {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Magical Button Styles */
+  .btn-magical {
+    @apply relative overflow-hidden px-8 py-4 font-heading text-sm font-semibold tracking-widest;
+    background: linear-gradient(135deg, hsl(45 68% 46%) 0%, hsl(54 46% 48%) 100%);
+    color: hsl(0 0% 5%);
+    border: 1px solid rgba(201, 162, 39, 0.5);
+    box-shadow: 0 4px 20px rgba(201, 162, 39, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .btn-magical:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201, 162, 39, 0.5);
+  }
+
+  /* Parchment Card Style */
+  .card-parchment {
+    background: linear-gradient(145deg, hsl(42 33% 93%) 0%, hsl(40 25% 88%) 100%);
+    border: 1px solid rgba(201, 162, 39, 0.2);
+    box-shadow: 0 8px 32px rgba(42, 31, 22, 0.1);
+  }
+
+  /* Magical Glow Effect */
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(201, 162, 39, 0.4),
+      0 0 40px rgba(201, 162, 39, 0.2),
+      0 0 60px rgba(201, 162, 39, 0.1);
+  }
+
+  /* Text Glow */
+  .text-glow {
+    text-shadow: 0 0 10px rgba(201, 162, 39, 0.5),
+      0 0 20px rgba(201, 162, 39, 0.3);
+  }
+
+  /* Magical Border */
+  .border-magical {
+    border-image: linear-gradient(90deg, transparent, hsl(45 68% 46%), transparent) 1;
+  }
+
+  /* Section Divider */
+  .divider-magical {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(45 68% 46% / 0.5), transparent);
+  }
+
+  /* Ornate Frame */
+  .frame-ornate {
+    position: relative;
+    padding: 4px;
+    background: linear-gradient(135deg, hsl(45 68% 46%) 0%, hsl(54 46% 48%) 50%, hsl(45 68% 46%) 100%);
+  }
+
+  .frame-ornate::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: hsl(24 32% 13%);
+  }
+
+  /* Floating Animation */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Pulse Glow Animation */
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(201, 162, 39, 0.4);
+    }
+
+    50% {
+      box-shadow: 0 0 40px rgba(201, 162, 39, 0.7),
+        0 0 60px rgba(201, 162, 39, 0.4);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Sparkle Animation */
+  @keyframes sparkle {
+
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-sparkle {
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+
+  /* Marquee Animation */
+  @keyframes marquee-left {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-right {
+    0% {
+      transform: translateX(-50%);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-marquee-left {
+    animation: marquee-left 30s linear infinite;
+  }
+
+  .animate-marquee-right {
+    animation: marquee-right 30s linear infinite;
+  }
+
+  /* Scroll Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(0 0% 5%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(45 68% 46% / 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(45 68% 46% / 0.7);
+}
+
+/* Selection Color */
+::selection {
+  background: hsl(45 68% 46% / 0.3);
+  color: hsl(42 33% 93%);
+}
+
+/* Cross-platform responsive optimizations */
+
+/* TV / Large Screens (1920px+) */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* Large Desktop (1440px - 1919px) */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Standard Desktop (1024px - 1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Mobile Landscape (480px - 767px) */
+@media (min-width: 480px) and (max-width: 767px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+/* Mobile Portrait (< 480px) */
+@media (max-width: 479px) {
+  html {
+    font-size: 12px;
+  }
+}
+
+/* Touch device optimizations */
+@media (pointer: coarse) {
+  * {
+    cursor: default !important;
+  }
+
+  button,
+  a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
